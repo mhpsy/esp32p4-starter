@@ -1,3 +1,18 @@
 {
-    "idf.currentSetup": "/home/mhpsy/esp/v5.5.2/esp-idf"
+    "idf.currentSetup": "/home/mhpsy/esp/v5.5.2/esp-idf",
+
+    // 让 VSCode 的 git 插件忽略外部的 ESP-IDF 仓库(否则跳进 IDF 头文件后
+    // 它会被自动加入源代码管理,显示上万个脏文件)
+    "git.ignoredRepositories": [
+        "/home/mhpsy/esp/v5.5.2/esp-idf"
+    ],
+    // 只为工作区子目录自动探测仓库,不再因为打开了 IDF 文件就把它的仓库拉进来
+    "git.autoRepositoryDetection": "subFolders",
+
+    // 不监视 IDF 路径,减少文件监视开销
+    "files.watcherExclude": {
+        "/home/mhpsy/esp/v5.5.2/esp-idf/**": true,
+        "**/build/**": true,
+        "**/managed_components/**": true
+    }
 }
