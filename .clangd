@@ -1,0 +1,11 @@
+CompileFlags:
+  # CMake 生成的编译数据库在 build/ 下
+  CompilationDatabase: build
+  # 去掉 clang 不认识的 GCC / RISC-V 架构相关参数(-fno-tree-*、-march=rv32* 等)
+  Remove: [-f*, -m*, --param*]
+  Add: [-Wno-unknown-warning-option, -Wno-unused-command-line-argument]
+
+Diagnostics:
+  # ESP-IDF 头里有不少 GNU 扩展,降低噪音
+  UnusedIncludes: None
+  Suppress: [unknown-attributes]

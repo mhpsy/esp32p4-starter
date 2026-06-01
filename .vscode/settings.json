@@ -14,5 +14,18 @@
         "/home/mhpsy/esp/v5.5.2/esp-idf/**": true,
         "**/build/**": true,
         "**/managed_components/**": true
-    }
+    },
+
+    // ---- clangd 代码提示 ----
+    // 关掉微软 C/C++ 扩展自带的 IntelliSense,避免和 clangd 双重报错
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--background-index",
+        "--clang-tidy",
+        "--header-insertion=never",
+        "--completion-style=detailed",
+        // 把 ESP 工具链 gcc 列入白名单,clangd 才能读到交叉编译器的系统头文件
+        // 用 ** 通配版本号,工具链升级后无需改路径;同时覆盖 riscv 和 xtensa
+        "--query-driver=/home/mhpsy/.espressif/tools/**/bin/riscv32-esp-elf-*,/home/mhpsy/.espressif/tools/**/bin/xtensa-*-elf-*"
+    ]
 }
