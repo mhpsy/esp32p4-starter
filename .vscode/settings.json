@@ -16,6 +16,11 @@
         "**/managed_components/**": true
     },
 
+    // 保存时自动按 .clang-format 格式化(用 clangd 作为 C/C++ 格式化器)
+    "editor.formatOnSave": true,
+    "[c]": { "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd" },
+    "[cpp]": { "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd" },
+
     // ---- clangd 代码提示 ----
     // 关掉微软 C/C++ 扩展自带的 IntelliSense,避免和 clangd 双重报错
     "C_Cpp.intelliSenseEngine": "disabled",
