@@ -25,7 +25,7 @@ extern "C" void app_main(void) {
     unsigned minor_rev = chip_info.revision % 100;
     ESP_LOGI(TAG, "silicon revision v%d.%d", major_rev, minor_rev);
     if (esp_flash_get_size(NULL, &flash_size) != ESP_OK) {
-        ESP_LOGI(TAG, "Get flash size failed");
+        ESP_LOGE(TAG, "Get flash size failed");
         return;
     }
 
@@ -39,5 +39,9 @@ extern "C" void app_main(void) {
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
     ESP_LOGI(TAG, "Restarting now.");
-    esp_restart();
+    // esp_restart();
+    while (true) {
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
+        ESP_LOGI(TAG, "Running...");
+    }
 }
