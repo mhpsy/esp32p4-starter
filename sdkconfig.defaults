@@ -1,0 +1,25 @@
+# ===== 项目默认配置(会被提交,build 时自动生成 sdkconfig)=====
+# 修改后需要删除 sdkconfig 再 reconfigure,或直接 `idf.py reconfigure`
+
+# 目标芯片
+CONFIG_IDF_TARGET="esp32p4"
+
+# 自定义分区表(32MB:双 OTA + 16MB assets)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+
+# Flash
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# PSRAM(ESP32-P4 的 MIPI/LVGL 板基本都带,framebuffer 需要)
+CONFIG_SPIRAM=y
+
+# 日志 & 优化
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# FreeRTOS tick = 1000Hz(更细的 vTaskDelay 精度)
+CONFIG_FREERTOS_HZ=1000

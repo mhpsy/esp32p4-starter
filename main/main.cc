@@ -1,4 +1,5 @@
 #include <inttypes.h>
+#include "app_util.h"
 #include "esp_chip_info.h"
 #include "esp_flash.h"
 #include "esp_log.h"
@@ -10,6 +11,8 @@ static const char* TAG = "MAIN";
 
 extern "C" void app_main(void) {
     ESP_LOGI(TAG, "Hello world!");
+    // 演示 app_util 组件(同样的函数在 host_test/ 里有单元测试)
+    ESP_LOGI(TAG, "app_util_clamp(120, 0, 100) = %d", app_util_clamp(120, 0, 100));
 
     /* Print chip information */
     esp_chip_info_t chip_info;

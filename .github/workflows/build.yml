@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-firmware:
+    name: Build firmware (esp32p4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: esp-idf build
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.2
+          target: esp32p4
+          path: '.'
+
+  host-test:
+    name: Host unit tests (linux target)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build & run host tests
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.2
+          target: linux
+          path: host_test
+          # 编译 host_test 工程;CI 里可进一步执行 ./host_test/build/host_test.elf 跑断言
+          command: |
+            . $IDF_PATH/export.sh
+            cd host_test
+            idf.py --preview set-target linux
+            idf.py build
+            ./build/host_test.elf

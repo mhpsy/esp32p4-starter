@@ -1,0 +1,12 @@
+# ESP-IDF 组件管理器清单(component manager manifest)
+# 在这里声明第三方依赖,build 时会自动从 https://components.espressif.com 下载到 managed_components/
+# 文档:https://docs.espressif.com/projects/idf-component-manager/
+
+dependencies:
+  idf:
+    version: ">=5.5"
+
+  # ↓ 示例:这是个 mipi-lvgl starter,需要时取消注释即可拉取(版本号按需调整)
+  # lvgl/lvgl: "^9.2.0"
+  # espressif/esp_lcd_mipi_dsi: "*"
+  # espressif/esp_lvgl_port: "*"
