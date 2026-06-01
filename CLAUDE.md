@@ -20,7 +20,10 @@ idf.py build                     # 编译固件
 idf.py -p <PORT> flash monitor   # 烧录 + 串口
 idf.py reconfigure               # 改了 CMakeLists/加组件后刷新 compile_commands.json
 
-# host 单元测试(在 PC 上跑,不用板子)
+# 原生单元测试(推荐:gcc/cmake,零 IDF 依赖,任何环境秒跑)
+cd test_native && cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+
+# host 测试(仅当被测代码依赖 IDF/FreeRTOS API 时)
 cd host_test && idf.py --preview set-target linux && idf.py build && ./build/host_test.elf
 ```
 
@@ -32,8 +35,9 @@ cd host_test && idf.py --preview set-target linux && idf.py build && ./build/hos
 
 ## 测试要求
 
-- 给 `components/` 里的纯逻辑**写 host 单元测试**:在 `host_test/main/` 加 `TEST_CASE(...)`,用 Unity 断言。
-- 改完逻辑后,本地至少跑一次 `host_test`(见上)确认通过。
+- **纯逻辑(默认)**:测试写进 `test_native/`(在 `CMakeLists.txt` 的 `add_executable` 追加源文件,`test_app_util.c` 里加 `RUN_TEST`)。这是首选——零 IDF 依赖、任何环境都能跑。
+- **依赖 IDF/FreeRTOS API 的逻辑**:用 `host_test/`(IDF linux target),在 `host_test/main/` 加 `TEST_CASE`。注意 linux target 的 FreeRTOS 用信号调度,受限沙箱里运行 elf 可能失败——这是环境问题,优先用 `test_native`。
+- 改完逻辑后本地至少跑一次 `test_native`(见上)确认通过。
 - 依赖外设的代码用 on-target 测试(Unity + pytest-embedded),不要硬塞进 host 测试。
 
 ## 代码风格

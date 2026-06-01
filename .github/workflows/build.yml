@@ -19,21 +19,25 @@ jobs:
           target: esp32p4
           path: '.'
 
-  host-test:
-    name: Host unit tests (linux target)
+  native-test:
+    name: Native unit tests (gcc, no IDF)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: build & run host tests
+      - name: cmake build & ctest
+        run: |
+          cmake -B test_native/build test_native
+          cmake --build test_native/build
+          ctest --test-dir test_native/build --output-on-failure
+
+  host-test-build:
+    name: Host test compiles (linux target)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build host_test for linux target
         uses: espressif/esp-idf-ci-action@v1
         with:
           esp_idf_version: v5.5.2
           target: linux
           path: host_test
-          # 编译 host_test 工程;CI 里可进一步执行 ./host_test/build/host_test.elf 跑断言
-          command: |
-            . $IDF_PATH/export.sh
-            cd host_test
-            idf.py --preview set-target linux
-            idf.py build
-            ./build/host_test.elf
